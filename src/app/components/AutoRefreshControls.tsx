@@ -47,6 +47,7 @@ export default function AutoRefreshControls({
 
   // Current displayed value (updates as slider moves)
   const currentValue = intervalOptions[localIndex]?.label ?? '60s';
+  const intervalText = currentValue.replace(/s$/, ' seconds').replace(/m$/, ' minutes');
 
   // Helpers to commit the chosen index (called on release/blur/keyboard)
   const commitIndex = (idx: number) => {
@@ -147,6 +148,7 @@ export default function AutoRefreshControls({
             }}
             disabled={!autoRefreshEnabled}
             aria-label="Refresh interval slider"
+            aria-valuetext={intervalText}
             style={{
               width: '100%',
               height: '6px',
